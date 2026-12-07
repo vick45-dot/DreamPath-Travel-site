@@ -1,0 +1,17 @@
+{
+  "name": "dreampath-travel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DreamPath Travel: goal savings, group coordination and trip booking for Kenyan travellers",
+  "scripts": {
+    "setup": "npm --prefix server ci && npm --prefix client ci",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "seed:reset": "npm --prefix server run seed -- --reset",
+    "seed:listings": "npm --prefix server run seed -- --refresh-listings",
+    "test": "npm --prefix server test"
+  }
+}

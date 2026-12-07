@@ -1,0 +1,30 @@
+# Render Blueprint: creates the web service for DreamPath Travel.
+# The database is a separate free Neon database; you paste its connection string when Render asks for it.
+# Full steps are in DEPLOY.md.
+services:
+  - type: web
+    name: dreampath-travel
+    runtime: node
+    plan: free
+    region: frankfurt   # keep this the same as your Neon database region
+    # The server serves the built React app, so one service is enough.
+    # --include=dev is needed because Vite (which builds the site) is a dev dependency.
+    buildCommand: npm --prefix server ci --omit=dev && npm --prefix client ci --include=dev && npm run build
+    # "seed" adds the demo data only if the database is empty, so it is safe on every start.
+    startCommand: npm run seed && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false          # Render asks you for this: paste the Neon connection string
+      - key: JWT_SECRET
+        generateValue: true  # Render makes a long random secret for you
+      - key: DEMO_MODE
+        value: "true"        # one-tap demo sign-in buttons. Set to "false" after your presentation
+      - key: MPESA_MODE
+        value: simulate      # no real money moves
+      - key: TRUST_PROXY
+        value: "3"           # Render has several proxies in front; this keeps the rate limit per visitor
